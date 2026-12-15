@@ -2,6 +2,11 @@
 
 export MANROFFOPT='-c'
 
+# No terminal, no colors. With TERM unset, tput prints an error for
+# each call, and a program reading this shell's output takes it as
+# data. Bash hides the unset TERM: it sets "dumb" and exports nothing.
+[ "${TERM:-dumb}" != dumb ] || return 0
+
 LESS_TERMCAP_mb=$(
     tput bold
     tput setaf 2

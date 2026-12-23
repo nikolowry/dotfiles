@@ -36,4 +36,4 @@
     purge = !git fetch --all -p && branches=$(git branch -vv | awk '/: gone\\]/ && !/\\*/ && !/(master|main|dev|stage)/ {print $1}') && if [ -n \"$branches\" ]; then echo \"$branches\" | xargs git branch -D; fi
 
     # Aster, Hermes Agent co-commit
-    co-commit = git config --global alias.co-commit "commit --no-gpg-sign --trailer 'Co-authored-by: Aster <aster@neeks.me>'"
+    co-commit = commit --no-gpg-sign --trailer 'Co-authored-by: Aster <aster@neeks.me>'
